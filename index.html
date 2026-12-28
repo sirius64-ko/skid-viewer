@@ -13,25 +13,26 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 32px 20px;
   }
-  header { text-align: center; max-width: 860px; margin-bottom: 28px; }
+  header { text-align: center; max-width: 880px; margin-bottom: 28px; }
   h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
   p.sub { margin: 0; color: #9ab0c7; font-size: 14px; line-height: 1.6; }
   .grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px; width: 100%; max-width: 880px;
+    gap: 20px; width: 100%; max-width: 900px;
   }
-  a.card {
-    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  .card {
+    display: flex; flex-direction: column;
     background: #152130; border: 1px solid #26394f; border-radius: 14px; overflow: hidden;
     transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
-  a.card:hover {
+  .card:hover {
     transform: translateY(-3px); border-color: #4aa3ff;
     box-shadow: 0 10px 28px rgba(0,0,0,.35);
   }
+  a.card-main { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
   .thumb { background: #eef1f3; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: contain; }
-  .body { padding: 18px 20px 20px; }
+  .body { padding: 18px 20px 14px; flex: 1; }
   .badge {
     display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px;
     border-radius: 999px; background: #1e354d; color: #7cc0ff; margin-bottom: 8px;
@@ -39,34 +40,67 @@
   .title { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
   .meta { font-size: 13px; color: #9db3c9; line-height: 1.58; margin: 0 0 14px; }
   .cta { font-size: 13px; font-weight: 600; color: #67b6ff; }
-  footer { margin-top: 26px; font-size: 12px; color: #6f869e; text-align: center; line-height: 1.6; }
+  .dl-bar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 12px 20px 16px; border-top: 1px solid #21344a; background: #111c29;
+  }
+  a.dl-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; text-decoration: none;
+    color: #ffd0a6; background: #2a1d14; border: 1px solid #7c3a14;
+    border-radius: 7px; padding: 6px 11px; transition: background .15s, border-color .15s;
+  }
+  a.dl-btn:hover { background: #3d281a; border-color: #ea7828; color: #fff; }
+  .all-box {
+    margin-top: 20px; width: 100%; max-width: 900px;
+    background: #131f2e; border: 1px solid #26394f; border-radius: 12px;
+    padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .all-box span { font-size: 13px; color: #b7cadf; }
+  .all-box a.dl-btn { font-size: 13px; padding: 8px 14px; }
+  footer { margin-top: 22px; font-size: 12px; color: #6f869e; text-align: center; line-height: 1.6; }
 </style>
 </head>
 <body>
   <header>
     <h1>SKID 2027 · 70S5P 배터리팩 3D 뷰어 (Opus v5)</h1>
-    <p class="sub">252 V nom / 294 V max · 25 Ah · 6.30 kWh · FSK 2027 대응 최종 CAD<br>경량 WebGL2 인스턴스 뷰어(1.2~5.6 MB)로 Chrome/Edge/모바일에서 즉시 로드되며<br>3D 회전·부품 클릭 식별·레이어 토글·단계별 분해/조립 시뮬레이션(Play/Reverse)을 지원합니다.</p>
+    <p class="sub">252 V nom / 294 V max · 25 Ah · 6.30 kWh · FSK 2027 대응 최종 CAD<br>경량 WebGL2 인스턴스 뷰어(1.2~5.6 MB)로 Chrome/Edge/모바일에서 즉시 로드되며<br>3D 회전·부품 클릭 식별·레이어 토글·단계별 분해/조립 시뮬레이션 및 STEP 직접 다운로드를 지원합니다.</p>
   </header>
   <main class="grid">
-    <a class="card" href="./battery_box/index.html">
-      <div class="thumb"><img src="./img/battery_box.png" alt="SKID 2027 배터리박스 Opus v5"></div>
-      <div class="body">
-        <span class="badge">Battery Box · Opus v5 (5.6 MB)</span>
-        <h2 class="title">배터리박스 전체 어셈블리</h2>
-        <p class="meta">벽면 481 × 493 mm · 전고 279.0 mm · 54.72 kg · 4,555 솔리드 (231/231 PASS)<br>9단계 측면 분해/조립 시뮬레이션 · 전방 덕트 제거(M4 너트 12개 유지) · 노맥스 뚜껑/방화벽 라이너 · EF 5.4.8 격벽 4매</p>
-        <div class="cta">3D 뷰어 열기 →</div>
+    <div class="card">
+      <a class="card-main" href="./battery_box/index.html">
+        <div class="thumb"><img src="./img/battery_box.png" alt="SKID 2027 배터리박스 Opus v5"></div>
+        <div class="body">
+          <span class="badge">Battery Box · Opus v5 (5.6 MB)</span>
+          <h2 class="title">배터리박스 전체 어셈블리</h2>
+          <p class="meta">벽면 481 × 493 mm · 전고 279.0 mm · 54.72 kg · 4,555 솔리드 (231/231 PASS)<br>9단계 측면 분해/조립 시뮬레이션 · 전방 덕트 제거(M4 너트 12개 유지) · 노맥스 뚜껑/방화벽 라이너 · EF 5.4.8 격벽 4매</p>
+          <div class="cta">3D 뷰어 열기 →</div>
+        </div>
+      </a>
+      <div class="dl-bar">
+        <a class="dl-btn" href="https://github.com/sirius64-ko/skid-viewer/releases/download/v5.1-opus/SKID_BATTERY_BOX.step">⬇ SKID_BATTERY_BOX.step (98.8 MB)</a>
       </div>
-    </a>
-    <a class="card" href="./segment_hybrid/index.html">
-      <div class="thumb"><img src="./img/segment.png" alt="SKID 2027 14S5P 세그먼트 Opus v5"></div>
-      <div class="body">
-        <span class="badge">Segment 14S5P · A형 / B형 (1.2 MB)</span>
-        <h2 class="title">14S5P 세그먼트 단독 뷰어</h2>
-        <p class="meta">473 × 94 × 198.6 mm · 7.30 kg · 777 솔리드 (119/119 PASS · A/B 전환)<br>8단계 분해/조립 시뮬레이션 · 0.5 mm Cu 집전판 · 2.0 mm Cu 버스바 · P7 PCB · 70×70×15 팬 4기 · PC V-0</p>
-        <div class="cta">3D 뷰어 열기 →</div>
+    </div>
+    <div class="card">
+      <a class="card-main" href="./segment_hybrid/index.html">
+        <div class="thumb"><img src="./img/segment.png" alt="SKID 2027 14S5P 세그먼트 Opus v5"></div>
+        <div class="body">
+          <span class="badge">Segment 14S5P · A형 / B형 (1.2 MB)</span>
+          <h2 class="title">14S5P 세그먼트 단독 뷰어</h2>
+          <p class="meta">473 × 94 × 198.6 mm · 7.30 kg · 777 솔리드 (119/119 PASS · A/B 전환)<br>8단계 분해/조립 시뮬레이션 · 0.5 mm Cu 집전판 · 2.0 mm Cu 버스바 · P7 PCB · 70×70×15 팬 4기 · PC V-0</p>
+          <div class="cta">3D 뷰어 열기 →</div>
+        </div>
+      </a>
+      <div class="dl-bar">
+        <a class="dl-btn" href="https://github.com/sirius64-ko/skid-viewer/releases/download/v5.1-opus/SKID_SEG_HYBRID_A.step">⬇ Segment Type A (.step, 7.2 MB)</a>
+        <a class="dl-btn" href="https://github.com/sirius64-ko/skid-viewer/releases/download/v5.1-opus/SKID_SEG_HYBRID_B.step">⬇ Segment Type B (.step, 7.2 MB)</a>
       </div>
-    </a>
+    </div>
   </main>
-  <footer>정적 WebGL2 뷰어 전용 공개 서버 (CAD 소스 비노출) · CSV / 검증 로그 / DXF 내장 다운로드 지원</footer>
+  <section class="all-box">
+    <span><strong>전체 STEP 압축 패키지</strong> — 배터리박스 + 세그먼트 A/B형 3종 일괄 다운로드 (빠른 전송 권장)</span>
+    <a class="dl-btn" href="https://github.com/sirius64-ko/skid-viewer/releases/download/v5.1-opus/SKID_2027_Opus_v5_ALL_STEP.zip">⬇ 전체 STEP 묶음 다운로드 (.zip, 19.9 MB)</a>
+  </section>
+  <footer>정적 WebGL2 뷰어 및 STEP 배포 전용 공개 서버 (CAD 소스 비노출) · 뷰어 내 CSV / 검증 로그 / DXF 다운로드 지원</footer>
 </body>
 </html>
